@@ -1,0 +1,9 @@
+---
+import A4Layout from '../../layouts/A4Layout.astro';
+import CV from '../../components/CV.astro';
+import { sensitiveData } from '../../data/env';
+---
+
+<A4Layout title="Johannes Krumm - CV (Full)">
+  <CV sensitive={true} sensitiveData={sensitiveData} />
+</A4Layout>

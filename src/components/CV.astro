@@ -1,0 +1,41 @@
+---
+import type { Resume, SensitiveData } from '../data/types';
+import resumeData from '../data/resume.json';
+import Header from './Header.astro';
+import Experience from './Experience.astro';
+import Education from './Education.astro';
+import Skills from './Skills.astro';
+import Languages from './Languages.astro';
+
+interface Props {
+  sensitive?: boolean;
+  sensitiveData?: SensitiveData;
+}
+
+const { sensitive = false, sensitiveData } = Astro.props;
+const resume = resumeData as Resume;
+---
+
+<article class="space-y-6">
+  <Header
+    name={resume.name}
+    title={resume.title}
+    links={resume.links}
+    sensitive={sensitive}
+    sensitiveData={sensitiveData}
+  />
+
+  {
+    resume.summary && (
+      <section>
+        <h2 class="mb-3 border-b border-gray-300 pb-1 text-lg font-semibold">Summary</h2>
+        <p class="text-sm leading-relaxed text-gray-700">{resume.summary}</p>
+      </section>
+    )
+  }
+
+  <Experience experiences={resume.experience} />
+  <Education education={resume.education} />
+  <Skills skills={resume.skills} />
+  <Languages languages={resume.languages} />
+</article>

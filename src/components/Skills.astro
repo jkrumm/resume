@@ -1,0 +1,40 @@
+---
+import type { Skills as SkillsType } from '../data/types';
+
+interface Props {
+  skills: SkillsType;
+}
+
+const { skills } = Astro.props;
+
+const hasSkills =
+  skills.languages.length > 0 || skills.frameworks.length > 0 || skills.tools.length > 0;
+---
+
+{
+  hasSkills && (
+    <section>
+      <h2 class="mb-3 border-b border-gray-300 pb-1 text-lg font-semibold">Skills</h2>
+      <div class="space-y-2 text-sm">
+        {skills.languages.length > 0 && (
+          <div>
+            <span class="font-medium text-gray-900">Languages:</span>{' '}
+            <span class="text-gray-700">{skills.languages.join(', ')}</span>
+          </div>
+        )}
+        {skills.frameworks.length > 0 && (
+          <div>
+            <span class="font-medium text-gray-900">Frameworks:</span>{' '}
+            <span class="text-gray-700">{skills.frameworks.join(', ')}</span>
+          </div>
+        )}
+        {skills.tools.length > 0 && (
+          <div>
+            <span class="font-medium text-gray-900">Tools:</span>{' '}
+            <span class="text-gray-700">{skills.tools.join(', ')}</span>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

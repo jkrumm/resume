@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page-bg: #525659;
+}
+
+@layer base {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

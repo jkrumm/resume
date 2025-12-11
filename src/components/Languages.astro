@@ -1,0 +1,25 @@
+---
+import type { Language } from '../data/types';
+
+interface Props {
+  languages: Language[];
+}
+
+const { languages } = Astro.props;
+---
+
+{
+  languages.length > 0 && (
+    <section>
+      <h2 class="mb-3 border-b border-gray-300 pb-1 text-lg font-semibold">Languages</h2>
+      <div class="flex flex-wrap gap-4 text-sm">
+        {languages.map((lang) => (
+          <div>
+            <span class="font-medium text-gray-900">{lang.name}:</span>{' '}
+            <span class="text-gray-700">{lang.level}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

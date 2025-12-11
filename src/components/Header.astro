@@ -1,0 +1,65 @@
+---
+import type { Links, SensitiveData } from '../data/types';
+
+interface Props {
+  name: string;
+  title: string;
+  links: Links;
+  sensitive: boolean;
+  sensitiveData?: SensitiveData;
+}
+
+const { name, title, links, sensitive, sensitiveData } = Astro.props;
+---
+
+<header class="border-b border-gray-300 pb-4 text-center">
+  <h1 class="text-3xl font-bold text-gray-900">{name}</h1>
+  {title && <p class="mt-1 text-lg text-gray-600">{title}</p>}
+
+  {
+    sensitive && sensitiveData ? (
+      <div class="mt-3 space-y-1 text-sm text-gray-600">
+        <p>
+          {sensitiveData.email} | {sensitiveData.phone}
+        </p>
+        <p>
+          {sensitiveData.address.street}, {sensitiveData.address.postalCode}{' '}
+          {sensitiveData.address.city}, {sensitiveData.address.country}
+        </p>
+      </div>
+    ) : (
+      <div class="mt-3 print:hidden">
+        <a
+          href="https://jkrumm.com/contact"
+          class="inline-block rounded bg-gray-800 px-4 py-2 text-sm text-white transition-colors hover:bg-gray-700"
+        >
+          Contact Me
+        </a>
+      </div>
+    )
+  }
+
+  <div class="mt-3 flex justify-center gap-4 text-sm text-gray-600">
+    {
+      links.github && (
+        <a href={links.github} class="underline hover:text-gray-900">
+          GitHub
+        </a>
+      )
+    }
+    {
+      links.linkedin && (
+        <a href={links.linkedin} class="underline hover:text-gray-900">
+          LinkedIn
+        </a>
+      )
+    }
+    {
+      links.website && (
+        <a href={links.website} class="underline hover:text-gray-900">
+          Website
+        </a>
+      )
+    }
+  </div>
+</header>
