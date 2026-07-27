@@ -4,6 +4,8 @@ A dual-version CV website with automated PDF generation.
 
 > *Curriculum Vitae* — the course of a life, distilled onto a single page
 
+[Inspiration CV](public/img.png)
+
 ## Features
 
 - **Public version**: Contact details hidden, "Contact Me" button
